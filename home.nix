@@ -75,6 +75,26 @@
     size = 24;
   };
 
+  services.hyprlauncher = {
+    enable = true;
+
+    settings = {
+      cache = {
+        enabled = true;
+      };
+      finders = {
+        desktop_icons = true;
+        math_prefix = "=";
+      };
+      general = {
+        grab_focus = true;
+      };
+      ui = {
+        window_size = "400 260";
+      };
+    };
+  };
+
   home.stateVersion = "26.11";
   programs.bash = {
     enable = true;
