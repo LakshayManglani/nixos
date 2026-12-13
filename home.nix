@@ -64,6 +64,17 @@
     };
   };
 
+  home.pointerCursor = {
+    enable = true;
+    hyprcursor = {
+      enable = true;
+      size = 24;
+    };
+    package = pkgs.rose-pine-hyprcursor;
+    name = "rose-pine-hyprcursor";
+    size = 24;
+  };
+
   home.stateVersion = "26.11";
   programs.bash = {
     enable = true;
