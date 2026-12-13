@@ -43,6 +43,27 @@
 
   programs.yazi.enable = true;
 
+  services.hyprpaper = {
+    enable = true;
+    settings = {
+      preload = [
+        "~/Pictures/wallpapers/Mahiru-Shiina-Background-Pictures-scaled.jpg"
+      ];
+      wallpaper = [
+        # By display
+        # {
+        #   monitor = "DP-2";
+        #   path = "~/wallpapers/wallpaper2.jpg";
+        # }
+        # By default/fallback
+        {
+          monitor = "";
+          path = "~/Pictures/wallpapers/Mahiru-Shiina-Background-Pictures-scaled.jpg";
+        }
+      ];
+    };
+  };
+
   home.stateVersion = "26.11";
   programs.bash = {
     enable = true;
