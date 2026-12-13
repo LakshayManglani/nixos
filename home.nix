@@ -41,6 +41,8 @@
     };
   };
 
+  programs.yazi.enable = true;
+
   home.stateVersion = "26.11";
   programs.bash = {
     enable = true;
