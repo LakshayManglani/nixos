@@ -89,6 +89,7 @@
   };
 
   programs.firefox.enable = true;
+  programs.brave.enable = true;
 
   services.greetd.enable = true;
   services.displayManager.regreet.enable = true;
