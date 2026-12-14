@@ -28,8 +28,8 @@
 - [ ] Waybar
 - [x] hyprlauncher
 - [x] hyprpaper
-- [x] FileManager: yazi
-- [x] Kitty
+- [x] FileManager: yazi + nemo(gui)
+- [x] ghostty(default), Kitty
 - [x] Firefox
 
 ## Session / usability
