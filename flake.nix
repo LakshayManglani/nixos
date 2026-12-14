@@ -6,8 +6,10 @@
       url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixvim.url = "github:nix-community/nixvim/nixos-26.11";
   };
-  outputs = { self, nixpkgs, home-manager, ... }: {
+  outputs = { self, nixpkgs, home-manager, nixvim, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       modules = [
@@ -19,6 +21,9 @@
             useUserPackages = true;
             users.lakshay = import ./home.nix;
             backupFileExtension = "backup";
+            sharedModules = [
+              nixvim.homeModules.nixvim
+            ];
           };
         }
       ];
