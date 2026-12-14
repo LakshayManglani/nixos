@@ -1,0 +1,147 @@
+{
+  globals = {
+    mapleader = " ";
+    maplocalleader = " ";
+  };
+
+  keymaps = [
+    # Window navigation
+    {
+      key = "<C-h>";
+      action = "<C-w>h";
+      mode = "n";
+      options.desc = "Go to Left Window";
+    }
+    {
+      key = "<C-j>";
+      action = "<C-w>j";
+      mode = "n";
+      options.desc = "Go to Lower Window";
+    }
+    {
+      key = "<C-k>";
+      action = "<C-w>k";
+      mode = "n";
+      options.desc = "Go to Upper Window";
+    }
+    {
+      key = "<C-l>";
+      action = "<C-w>l";
+      mode = "n";
+      options.desc = "Go to Right Window";
+    }
+
+    # Buffers
+    {
+      key = "<S-h>";
+      action = "<cmd>bprevious<CR>";
+      mode = "n";
+      options.desc = "Previous Buffer";
+    }
+    {
+      key = "<S-l>";
+      action = "<cmd>bnext<CR>";
+      mode = "n";
+      options.desc = "Next Buffer";
+    }
+
+    # Save
+    {
+      key = "<C-s>";
+      action = "<cmd>w<CR>";
+      mode = [
+        "n"
+        "i"
+        "x"
+        "s"
+      ];
+      options.desc = "Save File";
+    }
+
+    # Diagnostics
+    {
+      key = "]d";
+      action = "<cmd>lua vim.diagnostic.goto_next()<CR>";
+      mode = "n";
+      options.desc = "Next Diagnostic";
+    }
+    {
+      key = "[d";
+      action = "<cmd>lua vim.diagnostic.goto_prev()<CR>";
+      mode = "n";
+      options.desc = "Previous Diagnostic";
+    }
+
+    # Format
+    {
+      key = "<leader>cf";
+      action = "<cmd>lua require('conform').format({ async = true, lsp_fallback = true })<CR>";
+      mode = [
+        "n"
+        "x"
+      ];
+      options.desc = "Format";
+    }
+  ];
+
+  plugins.telescope.keymaps = {
+    "<leader>ff" = {
+      action = "find_files";
+      options.desc = "Find Files";
+    };
+
+    "<leader>fg" = {
+      action = "live_grep";
+      options.desc = "Live Grep";
+    };
+
+    "<leader>fb" = {
+      action = "buffers";
+      options.desc = "Buffers";
+    };
+
+    "<leader>fr" = {
+      action = "oldfiles";
+      options.desc = "Recent Files";
+    };
+  };
+
+  lsp.keymaps = [
+    {
+      key = "gd";
+      lspBufAction = "definition";
+    }
+    {
+      key = "gr";
+      lspBufAction = "references";
+    }
+    {
+      key = "gI";
+      lspBufAction = "implementation";
+    }
+    {
+      key = "gy";
+      lspBufAction = "type_definition";
+    }
+    {
+      key = "gD";
+      lspBufAction = "declaration";
+    }
+    {
+      key = "K";
+      lspBufAction = "hover";
+    }
+    {
+      key = "<leader>ca";
+      lspBufAction = "code_action";
+      mode = [
+        "n"
+        "x"
+      ];
+    }
+    {
+      key = "<leader>cr";
+      lspBufAction = "rename";
+    }
+  ];
+}

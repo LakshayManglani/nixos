@@ -1,4 +1,4 @@
-{ config, pkgs, ... }:
+{ pkgs, ... }:
 
 {
   imports = [
@@ -14,65 +14,9 @@
     bluetui
   ];
 
-  programs.nixvim = {
-    enable = true;
-    defaultEditor = true;
-
-    viAlias = true;
-    vimAlias = true;
-
-    extraPackages = with pkgs; [
-      nixfmt
-      stylua
-    ];
-
-    dependencies.ripgrep.enable = true;
-    dependencies.fd.enable = true;
-
-    plugins.treesitter = {
-      enable = true;
-      highlight.enable = true;
-      indent.enable = true;
-
-      grammarPackages = with config.programs.nixvim.plugins.treesitter.package.builtGrammars; [
-        json
-        lua
-        markdown
-        nix
-      ];
-    };
-
-    plugins.lsp.enable = true;
-
-    lsp.servers = {
-      nil_ls.enable = true;
-      lua_ls.enable = true;
-    };
-
-    plugins.conform-nvim = {
-      enable = true;
-
-      settings = {
-        formatters_by_ft = {
-          nix = [ "nixfmt" ];
-          lua = [ "stylua" ];
-        };
-
-        format_on_save = {
-          timeout_ms = 500;
-          lsp_format = "fallback";
-        };
-      };
-    };
-
-    plugins.blink-cmp = {
-      enable = true;
-    };
-
-    plugins.telescope = {
-      enable = true;
-    };
-  };
+  programs.nixvim.imports = [
+    ./nixvim
+  ];
 
   programs.git = {
     enable = true;
