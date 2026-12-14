@@ -1,6 +1,10 @@
 { config, pkgs, ... }:
 
 {
+  imports = [
+    ./hyprland.nix
+  ];
+
   home.username = "lakshay";
   home.homeDirectory = "/home/lakshay";
 
