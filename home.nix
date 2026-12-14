@@ -40,6 +40,13 @@
         yaml
       ];
     };
+
+    plugins.lsp.enable = true;
+
+    lsp.servers = {
+      nil_ls.enable = true;
+      lua_ls.enable = true;
+    };
   };
 
   programs.git = {
