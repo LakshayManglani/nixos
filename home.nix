@@ -8,6 +8,11 @@
   home.username = "lakshay";
   home.homeDirectory = "/home/lakshay";
 
+  home.packages = with pkgs; [
+    nemo
+    ghostty
+  ];
+
   programs.git = {
     enable = true;
 

@@ -5,8 +5,8 @@ local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 ---------------------
 
 -- Set programs that you use
-local terminal    = "kitty"
-local fileManager = "dolphin"
+local terminal    = "ghostty"
+local fileManager = "nemo"
 local menu        = "hyprlauncher"
 local browser     = "firefox"
 

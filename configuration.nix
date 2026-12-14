@@ -106,7 +106,6 @@
     git
     curl
     tree
-    alacritty
     kitty
   ];
 
