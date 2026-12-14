@@ -17,7 +17,7 @@
 - [x] UWSM
 - [x] greetd
 - [x] ReGreet
-- [ ] Hyprland configuration / keybindings
+- [x] Hyprland configuration / keybindings
 - [ ] hyprpolkitagent
 - [ ] XDG desktop portals
 - [ ] wl-clipboard
@@ -26,8 +26,8 @@
 
 ## Desktop utilities
 - [ ] Waybar
-- [ ] hyprlauncher
-- [ ] hyprpaper
+- [x] hyprlauncher
+- [x] hyprpaper
 - [x] FileManager: yazi
 - [x] Kitty
 - [x] Firefox
@@ -38,21 +38,21 @@
 - [ ] Screenshot utility
 - [ ] Clipboard workflow
 - [ ] MIME / default applications
-- [ ] Fonts
-- [ ] Cursor / GTK / Qt theme
+- [x] Fonts
+- [x] hyprCursor
 
 ## Shell / development
 - [ ] Zsh
 - [ ] Neovim
 - [ ] Shell aliases / environment
 - [ ] CLI utilities
-- [ ] Git SSH authentication
-- [ ] Git commit signing
+- [x] Git SSH authentication
+- [x] Git commit signing
 
 ## Polish
 - [ ] Waybar styling
-- [ ] Hyprland animations / gaps / borders
-- [ ] Wallpaper
+- [x] Hyprland animations / gaps / borders
+- [x] Wallpaper
 - [ ] Notification styling
 - [ ] Lock / idle behavior
 - [ ] Power management
