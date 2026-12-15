@@ -2,8 +2,10 @@
 
 {
   imports = [
-    ./hyprland/hyprland.nix
+    ./hyprland
     ./waybar
+    ./hyprlock
+    ./hypridle
   ];
 
   home.username = "lakshay";
