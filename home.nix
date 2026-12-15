@@ -6,6 +6,7 @@
     ./waybar
     ./hyprlock
     ./hypridle
+    ./hyprpolkitagent
   ];
 
   home.username = "lakshay";

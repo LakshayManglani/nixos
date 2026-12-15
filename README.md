@@ -18,8 +18,8 @@
 - [x] greetd
 - [x] ReGreet
 - [x] Hyprland configuration / keybindings
-- [ ] hyprpolkitagent
-- [ ] XDG desktop portals
+- [x] hyprpolkitagent
+- [x] XDG desktop portals
 - [x] wl-clipboard
 - [ ] Mako notifications
 - [ ] Qt Wayland integration
@@ -36,7 +36,7 @@
 - [x] hyprlock
 - [x] hypridle
 - [ ] Screenshot utility
-- [ ] Clipboard workflow
+- [x] Clipboard workflow
 - [ ] MIME / default applications
 - [x] Fonts
 - [x] hyprCursor
