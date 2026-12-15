@@ -11,6 +11,9 @@
   viAlias = true;
   vimAlias = true;
 
+  clipboard.providers.wl-copy.enable = true;
+  clipboard.register = "unnamedplus";
+
   opts = {
     number = true;
     relativenumber = true;

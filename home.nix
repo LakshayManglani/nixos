@@ -15,6 +15,7 @@
     nemo
     ghostty
     bluetui
+    wl-clipboard
   ];
 
   programs.nixvim.imports = [

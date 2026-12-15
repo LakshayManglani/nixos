@@ -20,7 +20,7 @@
 - [x] Hyprland configuration / keybindings
 - [ ] hyprpolkitagent
 - [ ] XDG desktop portals
-- [ ] wl-clipboard
+- [x] wl-clipboard
 - [ ] Mako notifications
 - [ ] Qt Wayland integration
 
@@ -33,8 +33,8 @@
 - [x] Firefox
 
 ## Session / usability
-- [ ] hyprlock
-- [ ] hypridle
+- [x] hyprlock
+- [x] hypridle
 - [ ] Screenshot utility
 - [ ] Clipboard workflow
 - [ ] MIME / default applications
@@ -54,6 +54,6 @@
 - [x] Hyprland animations / gaps / borders
 - [x] Wallpaper
 - [ ] Notification styling
-- [ ] Lock / idle behavior
+- [x] Lock / idle behavior
 - [ ] Power management
 - [ ] Final cleanup / configuration refactor
