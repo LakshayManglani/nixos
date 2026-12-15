@@ -69,4 +69,11 @@
   plugins.nvim-surround.enable = true;
 
   plugins.gitsigns.enable = true;
+  plugins.lualine.enable = true;
+
+  plugins.lazygit = {
+    enable = true;
+  };
+
+  dependencies.lazygit.enable = true;
 }

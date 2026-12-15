@@ -82,6 +82,46 @@
       ];
       options.desc = "Format";
     }
+
+    # LazyGit
+    {
+      key = "<leader>gg";
+      action = "<cmd>LazyGit<CR>";
+      mode = "n";
+      options.desc = "LazyGit";
+    }
+
+    # Git hunks
+    {
+      key = "<leader>hs";
+      action = "<cmd>Gitsigns stage_hunk<CR>";
+      mode = "n";
+      options.desc = "Stage Hunk";
+    }
+    {
+      key = "<leader>hr";
+      action = "<cmd>Gitsigns reset_hunk<CR>";
+      mode = "n";
+      options.desc = "Reset Hunk";
+    }
+    {
+      key = "<leader>hp";
+      action = "<cmd>Gitsigns preview_hunk<CR>";
+      mode = "n";
+      options.desc = "Preview Hunk";
+    }
+    {
+      key = "]h";
+      action = "<cmd>Gitsigns next_hunk<CR>";
+      mode = "n";
+      options.desc = "Next Hunk";
+    }
+    {
+      key = "[h";
+      action = "<cmd>Gitsigns prev_hunk<CR>";
+      mode = "n";
+      options.desc = "Previous Hunk";
+    }
   ];
 
   plugins.telescope.keymaps = {
