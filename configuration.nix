@@ -39,6 +39,22 @@
   #   keyMap = "us";
   #   useXkbConfig = true; # use xkb.options in tty.
   # };
+  services.keyd = {
+    enable = true;
+
+    keyboards.default = {
+      ids = [ "*" ];
+
+      settings = {
+        main = {
+          capslock = "esc";
+        };
+        shift = {
+          capslock = "capslock";
+        };
+      };
+    };
+  };
 
   # Enable the X11 windowing system.
   # services.xserver.enable = true;

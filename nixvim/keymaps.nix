@@ -167,7 +167,7 @@
   ];
 
   plugins.telescope.keymaps = {
-    "<leader>ff" = {
+    "<leader><leader>" = {
       action = "find_files";
       options.desc = "Find Files";
     };
