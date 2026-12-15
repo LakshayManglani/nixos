@@ -7,6 +7,7 @@
     ./hyprlock
     ./hypridle
     ./hyprpolkitagent
+    ./mako
   ];
 
   home.username = "lakshay";
@@ -17,11 +18,26 @@
     ghostty
     bluetui
     wl-clipboard
+    libnotify
   ];
 
   programs.nixvim.imports = [
     ./nixvim
   ];
+
+  gtk = {
+    enable = true;
+
+    font = {
+      name = "BigBlueTermPlus Nerd Font Mono";
+      size = 12;
+    };
+  };
+
+  qt = {
+    enable = true;
+    platformTheme.name = "gtk3";
+  };
 
   programs.git = {
     enable = true;

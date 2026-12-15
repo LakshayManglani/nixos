@@ -136,9 +136,19 @@
     kitty
   ];
 
-  fonts.packages = with pkgs; [
-    nerd-fonts.jetbrains-mono
-  ];
+  fonts = {
+    packages = with pkgs; [
+      nerd-fonts.bigblue-terminal
+    ];
+
+    fontconfig = {
+      defaultFonts = {
+        monospace = [ "BigBlueTermPlus Nerd Font Mono" ];
+        sansSerif = [ "BigBlueTermPlus Nerd Font" ];
+        serif = [ "BigBlueTermPlus Nerd Font" ];
+      };
+    };
+  };
 
   # Some programs need SUID wrappers, can be configured further or are
   # started in user sessions.
