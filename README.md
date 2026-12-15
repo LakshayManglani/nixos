@@ -25,7 +25,7 @@
 - [ ] Qt Wayland integration
 
 ## Desktop utilities
-- [ ] Waybar
+- [x] Waybar
 - [x] hyprlauncher
 - [x] hyprpaper
 - [x] FileManager: yazi + nemo(gui)
@@ -43,7 +43,7 @@
 
 ## Shell / development
 - [ ] Zsh
-- [ ] Neovim
+- [x] Neovim
 - [ ] Shell aliases / environment
 - [ ] CLI utilities
 - [x] Git SSH authentication

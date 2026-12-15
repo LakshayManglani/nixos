@@ -3,6 +3,7 @@
 {
   imports = [
     ./hyprland/hyprland.nix
+    ./waybar
   ];
 
   home.username = "lakshay";
