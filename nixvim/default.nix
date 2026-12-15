@@ -11,6 +11,11 @@
   viAlias = true;
   vimAlias = true;
 
+  opts = {
+    number = true;
+    relativenumber = true;
+  };
+
   extraPackages = with pkgs; [
     nixfmt
     stylua
@@ -70,10 +75,26 @@
 
   plugins.gitsigns.enable = true;
   plugins.lualine.enable = true;
+  plugins.bufferline.enable = true;
 
   plugins.lazygit = {
     enable = true;
   };
 
   dependencies.lazygit.enable = true;
+
+  plugins.trouble.enable = true;
+  plugins.yazi.enable = true;
+
+  plugins.toggleterm = {
+    enable = true;
+
+    settings = {
+      direction = "float";
+      float_opts = {
+        border = "curved";
+      };
+      open_mapping = "[[<C-/\>]]";
+    };
+  };
 }

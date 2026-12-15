@@ -91,6 +91,48 @@
       options.desc = "LazyGit";
     }
 
+    # Trouble
+    {
+      key = "<leader>xx";
+      action = "<cmd>Trouble diagnostics toggle<CR>";
+      mode = "n";
+      options.desc = "Diagnostics";
+    }
+
+    # Yazi
+    {
+      key = "<leader>e";
+      action = "<cmd>Yazi<CR>";
+      mode = "n";
+      options.desc = "File Explorer";
+    }
+
+    # Buffers
+    {
+      key = "[b";
+      action = "<cmd>bprevious<CR>";
+      mode = "n";
+      options.desc = "Previous Buffer";
+    }
+    {
+      key = "]b";
+      action = "<cmd>bnext<CR>";
+      mode = "n";
+      options.desc = "Next Buffer";
+    }
+    {
+      key = "<leader>bb";
+      action = "<cmd>e #<CR>";
+      mode = "n";
+      options.desc = "Switch to Other Buffer";
+    }
+    {
+      key = "<leader>bd";
+      action = "<cmd>bdelete<CR>";
+      mode = "n";
+      options.desc = "Delete Buffer";
+    }
+
     # Git hunks
     {
       key = "<leader>hs";
