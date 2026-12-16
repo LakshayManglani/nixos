@@ -35,7 +35,8 @@
 ## Session / usability
 - [x] hyprlock
 - [x] hypridle
-- [ ] Screenshot utility
+- [ ] Screenshot utility (similar to omarchy)
+- [ ] Screen recording (similar to omarchy)
 - [x] Clipboard workflow
 - [x] MIME / default applications
 - [x] Fonts
@@ -58,6 +59,9 @@
 - [ ] Power management
 - [ ] Final cleanup / configuration refactor
 
+## Applications
+- [x] Obsidian
+- [x] ObsStudio
 
 ## Issues
 - [ ] Cursor is not visible in screen-sharing

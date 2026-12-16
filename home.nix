@@ -25,6 +25,9 @@
     ./nixvim
   ];
 
+  programs.obsidian.enable = true;
+  programs.obs-studio.enable = true;
+
   gtk = {
     enable = true;
 

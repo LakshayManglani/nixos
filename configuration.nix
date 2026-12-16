@@ -107,6 +107,8 @@
   programs.firefox.enable = true;
   programs.brave.enable = true;
 
+  nixpkgs.config.allowUnfree = true;
+
   services.greetd.enable = true;
   services.displayManager.regreet.enable = true;
 
