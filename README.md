@@ -21,8 +21,8 @@
 - [x] hyprpolkitagent
 - [x] XDG desktop portals
 - [x] wl-clipboard
-- [ ] Mako notifications
-- [ ] Qt Wayland integration
+- [x] Mako notifications
+- [x] Qt Wayland integration
 
 ## Desktop utilities
 - [x] Waybar
@@ -37,7 +37,7 @@
 - [x] hypridle
 - [ ] Screenshot utility
 - [x] Clipboard workflow
-- [ ] MIME / default applications
+- [x] MIME / default applications
 - [x] Fonts
 - [x] hyprCursor
 
@@ -53,7 +53,12 @@
 - [ ] Waybar styling
 - [x] Hyprland animations / gaps / borders
 - [x] Wallpaper
-- [ ] Notification styling
+- [x] Notification styling
 - [x] Lock / idle behavior
 - [ ] Power management
 - [ ] Final cleanup / configuration refactor
+
+
+## Issues
+- [ ] Cursor is not visible in screen-sharing
+
