@@ -3,6 +3,15 @@
 -----------------------
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
+local cache_home = os.getenv("XDG_CACHE_HOME") or (os.getenv("HOME") .. "/.cache")
+local ok, matugen_colors = pcall(dofile, cache_home .. "/matugen/hyprland.lua")
+local colors = ok and matugen_colors
+	or {
+		active_border_1 = "rgba(33ccffee)",
+		active_border_2 = "rgba(00ff99ee)",
+		inactive_border = "rgba(595959aa)",
+	}
+
 hl.config({
 	general = {
 		gaps_in = 5,
@@ -11,8 +20,8 @@ hl.config({
 		border_size = 2,
 
 		col = {
-			active_border = { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
-			inactive_border = "rgba(595959aa)",
+			active_border = { colors = { colors.active_border_1, colors.active_border_2 }, angle = 45 },
+			inactive_border = colors.inactive_border,
 		},
 
 		-- Set to true to enable resizing windows by clicking and dragging on borders and gaps

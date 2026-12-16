@@ -1,4 +1,4 @@
-{ ... }:
+{ config, ... }:
 
 {
   programs.waybar = {
@@ -31,5 +31,59 @@
         ];
       }
     ];
+
+    style = ''
+      @import "${config.xdg.cacheHome}/matugen/waybar.css";
+
+      * {
+        font-family: "BigBlueTermPlus Nerd Font Mono", monospace;
+        font-size: 12px;
+        min-height: 0;
+      }
+
+      window#waybar {
+        background-color: alpha(@surface, 0.9);
+        color: @on_surface;
+        border-bottom: 2px solid @outline;
+      }
+
+      #workspaces button {
+        color: @on_surface;
+        padding: 4px 4px;
+        margin: 8px 4px 9px 4px;
+        border-radius: 16px;
+        background-color: transparent;
+      }
+
+      #workspaces button.active {
+        background-color: @primary;
+        color: @on_primary;
+      }
+
+      #workspaces button.urgent {
+        background-color: @error;
+        color: @on_primary;
+      }
+
+      #window,
+      #network,
+      #bluetooth,
+      #wireplumber,
+      #cpu,
+      #memory,
+      #battery,
+      #tray,
+      #clock {
+        padding: 4px 4px;
+        margin: 8px 4px 9px 4px;
+        border-radius: 8px;
+        background-color: @surface_container;
+        color: @on_surface;
+      }
+
+      #clock {
+        background-color: @primary_container;
+      }
+    '';
   };
 }

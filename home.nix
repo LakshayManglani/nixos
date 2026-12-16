@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   imports = [
@@ -8,6 +8,7 @@
     ./hypridle
     ./hyprpolkitagent
     ./mako
+    ./theme
   ];
 
   home.username = "lakshay";
@@ -15,12 +16,18 @@
 
   home.packages = with pkgs; [
     nemo
-    ghostty
     bluetui
     wl-clipboard
     libnotify
     antigravity-cli
   ];
+
+  programs.ghostty = {
+    enable = true;
+    settings = {
+      config-file = "?${config.xdg.cacheHome}/matugen/ghostty";
+    };
+  };
 
   programs.nixvim.imports = [
     ./nixvim
@@ -31,16 +38,49 @@
 
   gtk = {
     enable = true;
+    colorScheme = "dark";
+
+    theme = {
+      name = "adw-gtk3-dark";
+      package = pkgs.adw-gtk3;
+    };
 
     font = {
       name = "BigBlueTermPlus Nerd Font Mono";
       size = 12;
     };
+
+    gtk3.extraCss = ''
+      @import url("file://${config.xdg.cacheHome}/matugen/gtk.css");
+    '';
+
+    gtk4.extraCss = ''
+      @import url("file://${config.xdg.cacheHome}/matugen/gtk.css");
+    '';
   };
 
   qt = {
     enable = true;
-    platformTheme.name = "gtk3";
+    platformTheme.name = "qtct";
+    style.name = "fusion";
+
+    qt5ctSettings = {
+      Appearance = {
+        style = "Fusion";
+        custom_palette = true;
+        color_scheme_path = "${config.xdg.cacheHome}/matugen/qtct.conf";
+        standard_dialogs = "xdgdesktopportal";
+      };
+    };
+
+    qt6ctSettings = {
+      Appearance = {
+        style = "Fusion";
+        custom_palette = true;
+        color_scheme_path = "${config.xdg.cacheHome}/matugen/qtct.conf";
+        standard_dialogs = "xdgdesktopportal";
+      };
+    };
   };
 
   programs.git = {

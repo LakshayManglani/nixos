@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 
 {
   services.mako = {
@@ -31,9 +31,10 @@
 
       actions = true;
 
-      # my config
+      # Fallback colors overridden by Matugen include below
       background-color = "#000000";
       border-color = "#FFFFFF";
+      include = "${config.xdg.cacheHome}/matugen/mako.conf";
 
       "actionable=true" = {
         anchor = "top-left";
