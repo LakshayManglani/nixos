@@ -8,6 +8,8 @@
     };
 
     nixvim.url = "github:nix-community/nixvim/nixos-26.11";
+
+    hyprcapture.url = "github:gfhdhytghd/HyprCapture";
   };
   outputs =
     {
@@ -15,6 +17,7 @@
       nixpkgs,
       home-manager,
       nixvim,
+      hyprcapture,
       ...
     }:
     {
@@ -23,6 +26,11 @@
         modules = [
           ./configuration.nix
           home-manager.nixosModules.home-manager
+          {
+            nixpkgs.overlays = [
+              hyprcapture.overlays.default
+            ];
+          }
           {
             home-manager = {
               useGlobalPkgs = true;

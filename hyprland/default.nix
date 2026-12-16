@@ -1,10 +1,14 @@
-{ ... }:
+{ pkgs, ... }:
 
 {
   wayland.windowManager.hyprland = {
     enable = true;
     configType = "lua";
     systemd.enable = false;
+
+    plugins = [
+      pkgs.hyprcapture
+    ];
 
     extraLuaFiles = {
       input = {
@@ -29,6 +33,11 @@
 
       windows_and_workspaces = {
         content = ./windows_and_workspaces.lua;
+        autoLoad = true;
+      };
+
+      hyprcapture = {
+        content = ./hyprcapture.lua;
         autoLoad = true;
       };
     };

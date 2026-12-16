@@ -104,6 +104,8 @@
     xwayland.enable = true;
   };
 
+  programs.gpu-screen-recorder.enable = true;
+
   programs.firefox.enable = true;
   programs.brave.enable = true;
 
