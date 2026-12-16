@@ -19,6 +19,7 @@
     bluetui
     wl-clipboard
     libnotify
+    antigravity-cli
   ];
 
   programs.nixvim.imports = [
