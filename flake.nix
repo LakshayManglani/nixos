@@ -10,6 +10,8 @@
     nixvim.url = "github:nix-community/nixvim/nixos-26.11";
 
     hyprcapture.url = "github:gfhdhytghd/HyprCapture";
+
+    wallr.url = "github:programmersd21/wallr";
   };
   outputs =
     {
@@ -18,6 +20,7 @@
       home-manager,
       nixvim,
       hyprcapture,
+      wallr,
       ...
     }:
     {
@@ -29,6 +32,9 @@
           {
             nixpkgs.overlays = [
               hyprcapture.overlays.default
+              (final: _prev: {
+                wallr = wallr.packages.${final.stdenv.hostPlatform.system}.wallr;
+              })
             ];
           }
           {

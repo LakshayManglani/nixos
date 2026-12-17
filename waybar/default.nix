@@ -10,6 +10,10 @@
       {
         layer = "top";
         position = "top";
+        margin-top = 8;
+        margin-left = 8;
+        margin-right = 8;
+        margin-bottom = 0;
 
         modules-left = [
           "hyprland/workspaces"
@@ -42,9 +46,18 @@
       }
 
       window#waybar {
-        background-color: alpha(@surface, 0.9);
+        background-color: alpha(@surface, 0.5);
         color: @on_surface;
-        border-bottom: 2px solid @outline;
+        border: 2px solid @outline;
+        border-radius: 12px;
+      }
+
+      .modules-left {
+        padding-left: 8px;
+      }
+
+      .modules-right {
+        padding-right: 8px;
       }
 
       #workspaces button {

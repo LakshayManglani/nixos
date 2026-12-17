@@ -46,3 +46,25 @@ hl.window_rule({
     move  = "20 monitor_h-120",
     float = true,
 })
+
+-- Keep video/media apps fully opaque
+hl.window_rule({
+    name    = "opaque-media",
+    match   = { class = "^(mpv|vlc|com\\.obsproject\\.Studio)$" },
+    opacity = "1.0 override 1.0 override 1.0 override",
+})
+
+-- Keep Ghostty active text crisp at 1.0 so only Ghostty's background-opacity applies
+hl.window_rule({
+    name    = "ghostty-sharp-text",
+    match   = { class = "^(com\\.mitchellh\\.ghostty)$" },
+    opacity = "1.0 override 0.55 override 1.0 override",
+})
+
+-- Blur translucent Wayland layer surfaces
+hl.layer_rule({
+    name         = "blur-shell-layers",
+    match        = { namespace = "^(waybar|rofi|notifications|hyprlauncher)$" },
+    blur         = true,
+    ignore_alpha = 0.2,
+})

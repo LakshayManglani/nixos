@@ -168,3 +168,8 @@ end)
 hl.bind(mainMod .. " + SHIFT + m", function()
 	hl.plugin.hyprcapture.record_toggle()
 end)
+
+-- Wallpaper & Theme Picker (Rofi + wallr + Matugen)
+hl.bind(mainMod .. " + w", hl.dsp.exec_cmd("wallpaper-picker --static"))
+hl.bind("ALT + w", hl.dsp.exec_cmd("wallpaper-picker --live"))
+hl.bind(mainMod .. " + SHIFT + w", hl.dsp.exec_cmd("wallpaper-picker --random"))

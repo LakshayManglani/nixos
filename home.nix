@@ -15,7 +15,11 @@
   home.homeDirectory = "/home/lakshay";
 
   home.packages = with pkgs; [
-    nemo
+    nemo-with-extensions
+    file-roller
+    unzip
+    zip
+    p7zip
     bluetui
     wl-clipboard
     libnotify
@@ -25,6 +29,10 @@
   programs.ghostty = {
     enable = true;
     settings = {
+      window-theme = "ghostty";
+      gtk-toolbar-style = "flat";
+      background-opacity = 0.65;
+      background-blur = true;
       config-file = "?${config.xdg.cacheHome}/matugen/ghostty";
     };
   };
@@ -121,28 +129,6 @@
   };
 
   programs.yazi.enable = true;
-
-  services.hyprpaper = {
-    enable = true;
-    settings = {
-      preload = [
-        "~/Pictures/wallpapers/Mahiru-Shiina-Light.jpg"
-        "~/Pictures/wallpapers/Mahiru-Shiina-Dark.png"
-      ];
-      wallpaper = [
-        # By display
-        # {
-        #   monitor = "DP-2";
-        #   path = "~/wallpapers/wallpaper2.jpg";
-        # }
-        # By default/fallback
-        {
-          monitor = "";
-          path = "~/Pictures/wallpapers/Mahiru-Shiina-Dark.png";
-        }
-      ];
-    };
-  };
 
   home.pointerCursor = {
     enable = true;
