@@ -181,6 +181,15 @@
     };
   };
 
+  xsession.preferStatusNotifierItems = true;
+
+  services.udiskie = {
+    enable = true;
+    automount = true;
+    notify = true;
+    tray = "auto";
+  };
+
   systemd.user.paths = {
     ghostty-theme = {
       Unit = {

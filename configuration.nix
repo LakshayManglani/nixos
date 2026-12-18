@@ -131,6 +131,11 @@
   };
   services.blueman.enable = true;
 
+  # USB / removable media mounting, Nemo GVFS integration, and thumbnails
+  services.udisks2.enable = true;
+  services.gvfs.enable = true;
+  services.tumbler.enable = true;
+
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
   environment.systemPackages = with pkgs; [
@@ -140,6 +145,8 @@
     curl
     tree
     kitty
+    exfatprogs
+    ntfs3g
   ];
 
   fonts = {
