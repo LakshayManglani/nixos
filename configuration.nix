@@ -48,6 +48,8 @@
       settings = {
         main = {
           capslock = "esc";
+          leftmeta = "overload(meta, f13)";
+          rightmeta = "overload(meta, f13)";
         };
         shift = {
           capslock = "capslock";

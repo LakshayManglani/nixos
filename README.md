@@ -66,3 +66,64 @@
 ## Issues
 - [ ] Cursor is not visible in screen-sharing
 
+## Modal Keybindings (LazyVim-Style)
+
+All window-management keybindings use a **tap-and-release** modal flow powered by `keyd` (`Win` tap → virtual `F13`/`XF86Tools`) and Hyprland Lua submaps, with `catchall` swallowing unmapped keys so they never leak into apps.
+
+- **Default (Typing):** Normal typing in apps.
+- **Tap `Win`:** Enter `NORMAL` mode (`Esc` / `CapsLock` or tap `Win` again to exit).
+
+### `NORMAL` Mode (Tap `Win`)
+| Key | Action |
+| :--- | :--- |
+| `h` / `j` / `k` / `l` | Focus window (monocle-aware cycling on `h` / `l`) |
+| `Shift+h` / `Shift+l`, `,` / `.` | Previous / next workspace |
+| `1..9`, `0` | Jump to workspace 1–10 |
+| `d` | Close active window |
+| `v` | Toggle floating |
+| `f` | Toggle fullscreen |
+| `p` | Toggle pseudo-tiling |
+| `s` | Toggle scratchpad (`special:magic`) |
+| `Tab` | Cycle workspace layout (`dwindle` → `master` → `scrolling` → `monocle`) |
+| `Shift+Tab` | Toggle `scrolling` direction & per-axis size (`right` 50% ↔ `down` 85%) |
+| `r` | Cycle focused `scrolling` window size (`50%` → `85%` → `100%`) |
+| `Shift+r` | Cycle **all** `scrolling` windows size (`50%` → `85%` → `100%`) |
+| `Space` | Enter `LEADER` mode |
+| `w` | Enter `WINDOW` mode |
+| `Esc` / `Win` | Exit to typing mode |
+
+### `LEADER` Mode (`Win` → `Space`, auto-exits after action)
+| Key | Action |
+| :--- | :--- |
+| `Space` | App launcher (`hyprlauncher`) |
+| `t` / `Return` | Terminal (`ghostty`) |
+| `e` | File manager (`nemo`) |
+| `b` | Browser (`brave`) |
+| `m` / `Shift+m` | Screenshot editor / fullscreen capture (HyprCapture) |
+| `r` / `Shift+r` | Toggle screen recording / fullscreen recording (HyprCapture) |
+| `c` / `Shift+c` / `Shift+w` | Wallpaper & Matugen picker (`--static` / `--live` / `--random`) |
+| `l` | Lock screen (`hyprlock`) |
+| `w` | Switch to `WINDOW` mode |
+| `BackSpace` | Back to `NORMAL` mode |
+| `Esc` / `Win` | Cancel to typing mode |
+
+### `WINDOW` Mode (`Win` → `w`, or `Win` → `Space` → `w`)
+| Key | Action |
+| :--- | :--- |
+| `h` / `j` / `k` / `l` | Move active window |
+| `Shift+h` / `Shift+j` / `Shift+k` / `Shift+l` | Resize active window (repeating) |
+| `1..9`, `0` | Move active window to workspace 1–10 |
+| `,` / `.` | Move active window to previous / next workspace |
+| `s` | Toggle dwindle split |
+| `f` | Toggle floating |
+| `m` | Move window to scratchpad (`special:magic`) |
+| `d` | Close active window |
+| `BackSpace` | Back to `NORMAL` mode |
+| `Esc` / `Win` | Exit to typing mode |
+
+### Global Mouse & Hardware Keys (Active in All Modes)
+- `Win + Scroll` — previous / next workspace
+- `Win + LMB / RMB` — drag / resize window
+- `Print` / `Shift+Print` / `Alt+Print` — HyprCapture editor / fullscreen / recording
+- `XF86Audio*` / `XF86MonBrightness*` — volume, mute, media playback, brightness
+

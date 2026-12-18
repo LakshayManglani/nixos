@@ -15,7 +15,7 @@ local colors = ok and matugen_colors
 hl.config({
 	general = {
 		gaps_in = 5,
-		gaps_out = 20,
+		gaps_out = 16,
 
 		border_size = 2,
 
@@ -126,6 +126,8 @@ hl.config({
 -- See https://wiki.hypr.land/configuring/layouts/scrolling-layout/ for more
 hl.config({
 	scrolling = {
+		column_width = 0.85,
+		explicit_column_widths = "0.5, 0.85, 1.0",
 		fullscreen_on_one_column = true,
 	},
 })

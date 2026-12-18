@@ -17,7 +17,13 @@
 
         modules-left = [
           "hyprland/workspaces"
+          "hyprland/submap"
         ];
+
+        "hyprland/submap" = {
+          format = "-- {} --";
+          tooltip = false;
+        };
 
         modules-center = [
           "hyprland/window"
@@ -79,6 +85,7 @@
       }
 
       #window,
+      #submap,
       #network,
       #bluetooth,
       #wireplumber,
@@ -92,6 +99,13 @@
         border-radius: 8px;
         background-color: @surface_container;
         color: @on_surface;
+      }
+
+      #submap {
+        padding: 4px 10px;
+        background-color: @primary;
+        color: @on_primary;
+        font-weight: bold;
       }
 
       #clock {
