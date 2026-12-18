@@ -92,20 +92,22 @@ All window-management keybindings use a **tap-and-release** modal flow powered b
 | `w` | Enter `WINDOW` mode |
 | `Esc` / `Win` | Exit to typing mode |
 
-### `LEADER` Mode (`Win` → `Space`, auto-exits after action)
+### `LEADER` Mode (`Win` → `Space`)
+App launches stay in `LEADER` so you can open multiple apps in a row; interactive overlays (`Space`, `c`/`Shift+c`, `m`/`Shift+m`, `r`/`Shift+r`, `l`) auto-exit to typing.
+
 | Key | Action |
 | :--- | :--- |
-| `Space` | App launcher (`hyprlauncher`) |
+| `Space` | App launcher (`hyprlauncher`, auto-exits) |
 | `t` / `Return` | Terminal (`ghostty`) |
 | `e` | File manager (`nemo`) |
 | `b` | Browser (`brave`) |
-| `m` / `Shift+m` | Screenshot editor / fullscreen capture (HyprCapture) |
-| `r` / `Shift+r` | Toggle screen recording / fullscreen recording (HyprCapture) |
-| `c` / `Shift+c` / `Shift+w` | Wallpaper & Matugen picker (`--static` / `--live` / `--random`) |
-| `l` | Lock screen (`hyprlock`) |
+| `m` / `Shift+m` | Screenshot editor / fullscreen capture (HyprCapture, auto-exits) |
+| `r` / `Shift+r` | Toggle screen recording / fullscreen recording (HyprCapture, auto-exits) |
+| `c` / `Shift+c` / `Shift+w` | Wallpaper & Matugen picker (`--static`/`--live` auto-exit, `--random` stays) |
+| `l` | Lock screen (`hyprlock`, auto-exits) |
 | `w` | Switch to `WINDOW` mode |
 | `BackSpace` | Back to `NORMAL` mode |
-| `Esc` / `Win` | Cancel to typing mode |
+| `Esc` / `Win` | Exit to typing mode |
 
 ### `WINDOW` Mode (`Win` → `w`, or `Win` → `Space` → `w`)
 | Key | Action |

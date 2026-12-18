@@ -17,7 +17,7 @@ local mode_hints = {
 	},
 	LEADER = {
 		color = "rgba(cba6f7ee)",
-		text = "-- LEADER --  [Space] launcher  [t/Enter] terminal  [e] files  [b] browser  [m/M] capture  [r/R] record  [c/C/W] theme  [l] lock  [w] window  [BackSpace] normal  [Esc/Win] cancel",
+		text = "-- LEADER --  [Space] launcher  [t/Enter] terminal  [e] files  [b] browser  [m/M] capture  [r/R] record  [c/C/W] theme  [l] lock  [w] window  [BackSpace] normal  [Esc/Win] exit",
 	},
 	WINDOW = {
 		color = "rgba(a6e3a1ee)",
@@ -204,12 +204,12 @@ end)
 ---- LEADER MODE (<leader> = Space) --------
 --------------------------------------------
 hl.define_submap("LEADER", function()
-	-- Launchers & core apps (mirrors <leader><leader>, <leader>e)
+	-- Launchers & core apps (app launches keep LEADER active until Esc/Win or BackSpace)
 	hl.bind("space", run_and_reset(hl.dsp.exec_cmd(menu)))
-	hl.bind("e", run_and_reset(hl.dsp.exec_cmd(fileManager)))
-	hl.bind("t", run_and_reset(hl.dsp.exec_cmd(terminal)))
-	hl.bind("Return", run_and_reset(hl.dsp.exec_cmd(terminal)))
-	hl.bind("b", run_and_reset(hl.dsp.exec_cmd(browser)))
+	hl.bind("e", hl.dsp.exec_cmd(fileManager))
+	hl.bind("t", hl.dsp.exec_cmd(terminal))
+	hl.bind("Return", hl.dsp.exec_cmd(terminal))
+	hl.bind("b", hl.dsp.exec_cmd(browser))
 
 	-- Screenshots & screen recording (HyprCapture)
 	hl.bind(
@@ -240,7 +240,7 @@ hl.define_submap("LEADER", function()
 	-- Wallpaper & Matugen theme picker
 	hl.bind("c", run_and_reset(hl.dsp.exec_cmd("wallpaper-picker --static")))
 	hl.bind("SHIFT + c", run_and_reset(hl.dsp.exec_cmd("wallpaper-picker --live")))
-	hl.bind("SHIFT + w", run_and_reset(hl.dsp.exec_cmd("wallpaper-picker --random")))
+	hl.bind("SHIFT + w", hl.dsp.exec_cmd("wallpaper-picker --random"))
 
 	-- Session lock
 	hl.bind("l", run_and_reset(hl.dsp.exec_cmd("hyprlock")))
