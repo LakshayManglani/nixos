@@ -180,4 +180,62 @@
       btw = "echo I use NixOS, btw";
     };
   };
+
+  systemd.user.paths = {
+    ghostty-theme = {
+      Unit = {
+        Description = "Watch Matugen Ghostty theme changes";
+        After = [ "graphical-session.target" ];
+        PartOf = [ "graphical-session.target" ];
+      };
+      Path = {
+        PathChanged = "${config.xdg.cacheHome}/matugen/ghostty";
+        Unit = "ghostty-theme.service";
+      };
+      Install = {
+        WantedBy = [ "graphical-session.target" ];
+      };
+    };
+
+    hyprlauncher-theme = {
+      Unit = {
+        Description = "Watch Matugen hyprtoolkit config changes";
+        After = [ "graphical-session.target" ];
+        PartOf = [ "graphical-session.target" ];
+      };
+      Path = {
+        PathChanged = "${config.xdg.configHome}/hypr/hyprtoolkit.conf";
+        Unit = "hyprlauncher-theme.service";
+      };
+      Install = {
+        WantedBy = [ "graphical-session.target" ];
+      };
+    };
+  };
+
+  systemd.user.services = {
+    ghostty-theme = {
+      Unit = {
+        Description = "Reload Ghostty on theme change";
+        ConditionEnvironment = "WAYLAND_DISPLAY";
+      };
+      Service = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.writeShellScript "reload-ghostty-theme" ''
+          ${pkgs.procps}/bin/pkill -SIGUSR2 -x .ghostty-wrappe || ${pkgs.procps}/bin/pkill -SIGUSR2 -x ghostty || true
+        ''}";
+      };
+    };
+
+    hyprlauncher-theme = {
+      Unit = {
+        Description = "Restart hyprlauncher on theme change";
+        ConditionEnvironment = "WAYLAND_DISPLAY";
+      };
+      Service = {
+        Type = "oneshot";
+        ExecStart = "${pkgs.systemd}/bin/systemctl --user try-restart hyprlauncher.service";
+      };
+    };
+  };
 }

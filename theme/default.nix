@@ -189,19 +189,16 @@ let
       hyprland = {
         input_path = "${./templates/hyprland.lua}";
         output_path = "${matugenCacheDir}/hyprland.lua";
-        post_hook = "hyprctl reload || true";
       };
 
       waybar = {
         input_path = "${./templates/waybar.css}";
         output_path = "${matugenCacheDir}/waybar.css";
-        post_hook = "pkill -SIGUSR2 -x .waybar-wrapped || pkill -SIGUSR2 -x waybar || true";
       };
 
       mako = {
         input_path = "${./templates/mako.conf}";
         output_path = "${matugenCacheDir}/mako.conf";
-        post_hook = "makoctl reload || true";
       };
 
       hyprlock = {
@@ -212,13 +209,11 @@ let
       hyprtoolkit = {
         input_path = "${./templates/hyprtoolkit.conf}";
         output_path = "${hyprConfigDir}/hyprtoolkit.conf";
-        post_hook = "systemctl --user restart hyprlauncher || true";
       };
 
       ghostty = {
         input_path = "${./templates/ghostty}";
         output_path = "${matugenCacheDir}/ghostty";
-        post_hook = "pkill -SIGUSR2 -x .ghostty-wrappe || pkill -SIGUSR2 -x ghostty || true";
       };
 
       gtk = {

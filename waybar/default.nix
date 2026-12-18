@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 
 {
   programs.waybar = {
@@ -112,5 +112,31 @@
         background-color: @primary_container;
       }
     '';
+  };
+
+  systemd.user.paths.waybar-theme = {
+    Unit = {
+      Description = "Watch Matugen Waybar CSS changes";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Path = {
+      PathChanged = "${config.xdg.cacheHome}/matugen/waybar.css";
+      Unit = "waybar-theme.service";
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
+  };
+
+  systemd.user.services.waybar-theme = {
+    Unit = {
+      Description = "Reload Waybar on theme change";
+      ConditionEnvironment = "WAYLAND_DISPLAY";
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.systemd}/bin/systemctl --user try-reload-or-restart waybar.service";
+    };
   };
 }

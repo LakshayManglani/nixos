@@ -61,4 +61,30 @@
       WantedBy = [ "graphical-session.target" ];
     };
   };
+
+  systemd.user.paths.mako-theme = {
+    Unit = {
+      Description = "Watch Matugen Mako config changes";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Path = {
+      PathChanged = "${config.xdg.cacheHome}/matugen/mako.conf";
+      Unit = "mako-theme.service";
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
+  };
+
+  systemd.user.services.mako-theme = {
+    Unit = {
+      Description = "Reload Mako on theme change";
+      ConditionEnvironment = "WAYLAND_DISPLAY";
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.systemd}/bin/systemctl --user try-reload-or-restart mako.service";
+    };
+  };
 }
