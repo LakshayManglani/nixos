@@ -1,5 +1,16 @@
 # NixOS Desktop Setup Checklist
 
+> **Architecture & Rules:** See [docs/implementation-plan.md](docs/implementation-plan.md) for the full modular architecture, domain separation rules, and step-by-step SOPs (adding/removing apps, swapping compositors, adding hosts).
+
+## Modular Repository Layout
+- `flake.nix` — Flake inputs, overlays, host entrypoints (`myLib.mkSystem`), and formatter (`nixfmt`).
+- `lib/` — `scanModules` auto-discovery and `mkSystem` builder.
+- `overlays/` — Custom package overlays (`hyprcapture`, `wallr`).
+- `hosts/` — Machine-specific hardware and profile wiring (`common/`, `nixos/`).
+- `profiles/` — Composable option presets (`nixos/workstation.nix`, `home/{base,desktop-hyprland,apps-daily}.nix`).
+- `modules/nixos/{core,hardware,desktop}/` — Option-gated OS-level modules (`my.nixos.*`).
+- `modules/home/{core,shell,desktop/{compositors,shell,theme},apps}/` — Option-gated user modules (`my.home.*`) with co-located Matugen theme targets and systemd watchers.
+
 ## Core system
 - [x] NixOS + flakes
 - [x] Git-managed configuration
@@ -56,7 +67,7 @@
 - [x] Notification styling
 - [x] Lock / idle behavior
 - [ ] Power management
-- [ ] Final cleanup / configuration refactor
+- [x] Final cleanup / configuration refactor
 
 ## Applications
 - [x] Obsidian

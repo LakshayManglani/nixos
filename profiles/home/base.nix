@@ -1,0 +1,17 @@
+{
+  my.home = {
+    core = {
+      identity.enable = true;
+      mime.enable = true;
+    };
+
+    shell = {
+      bash.enable = true;
+      cliTools.enable = true;
+      git.enable = true;
+      ssh.enable = true;
+      yazi.enable = true;
+      nixvim.enable = true;
+    };
+  };
+}

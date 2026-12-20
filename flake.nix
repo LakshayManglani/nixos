@@ -1,4 +1,6 @@
 {
+  description = "Modular NixOS & Home Manager desktop configuration";
+
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
 
@@ -13,42 +15,25 @@
 
     wallr.url = "github:programmersd21/wallr";
   };
+
   outputs =
-    {
-      self,
-      nixpkgs,
-      home-manager,
-      nixvim,
-      hyprcapture,
-      wallr,
-      ...
-    }:
-    {
-      nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
-        system = "x86_64-linux";
-        modules = [
-          ./configuration.nix
-          home-manager.nixosModules.home-manager
-          {
-            nixpkgs.overlays = [
-              hyprcapture.overlays.default
-              (final: _prev: {
-                wallr = wallr.packages.${final.stdenv.hostPlatform.system}.wallr;
-              })
-            ];
-          }
-          {
-            home-manager = {
-              useGlobalPkgs = true;
-              useUserPackages = true;
-              users.lakshay = import ./home.nix;
-              backupFileExtension = "backup";
-              sharedModules = [
-                nixvim.homeModules.nixvim
-              ];
-            };
-          }
-        ];
+    { nixpkgs, ... }@inputs:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+      myLib = import ./lib {
+        inherit (nixpkgs) lib;
+        inherit inputs;
       };
+    in
+    {
+      nixosConfigurations.nixos = myLib.mkSystem {
+        hostname = "nixos";
+        username = "lakshay";
+        inherit system;
+        hostPath = ./hosts/nixos;
+      };
+
+      formatter.${system} = pkgs.nixfmt-tree;
     };
 }
