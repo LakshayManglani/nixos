@@ -135,3 +135,14 @@ hl.config({
 		allow_new_top_layers_over_existing_fullscreen = true, -- Set to false to make newly mapped top layers render below existing covering fullscreen window
 	},
 })
+
+----------------
+---- CURSOR ----
+----------------
+
+hl.config({
+	cursor = {
+		-- Force software cursors so screen sharing (Meet/WebRTC via xdph) captures the pointer
+		no_hardware_cursors = 1,
+	},
+})

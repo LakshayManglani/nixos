@@ -75,7 +75,7 @@
 - [x] antigravity-cli
 
 ## Issues
-- [ ] Cursor is not visible in screen-sharing
+- [x] Cursor is not visible in screen-sharing
 
 ## Modal Keybindings (LazyVim-Style)
 
