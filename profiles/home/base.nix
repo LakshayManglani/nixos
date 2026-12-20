@@ -12,6 +12,10 @@
       ssh.enable = true;
       yazi.enable = true;
       nixvim.enable = true;
+      tmux = {
+        enable = true;
+        modeKey = "M-Space";
+      };
     };
   };
 }
