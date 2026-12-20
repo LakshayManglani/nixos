@@ -10,7 +10,7 @@ let
 in
 {
   options.my.home.shell.cliTools = {
-    enable = lib.mkEnableOption "baseline CLI utilities (archives, clipboard, notifications, bluetooth TUI)";
+    enable = lib.mkEnableOption "baseline CLI utilities (archives, clipboard, notifications, bluetooth/system TUIs)";
   };
 
   config = lib.mkIf cfg.enable {
@@ -21,7 +21,6 @@ in
       bluetui
       wl-clipboard
       libnotify
-      nodejs_26
       btop
     ];
   };

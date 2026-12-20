@@ -18,6 +18,7 @@
     imports = [
       ../../modules/home
       ../../profiles/home/base.nix
+      ../../profiles/home/dev.nix
       ../../profiles/home/desktop-hyprland.nix
       ../../profiles/home/apps-daily.nix
     ];

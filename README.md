@@ -7,9 +7,9 @@
 - `lib/` — `scanModules` auto-discovery and `mkSystem` builder.
 - `overlays/` — Custom package overlays (`hyprcapture`, `wallr`).
 - `hosts/` — Machine-specific hardware and profile wiring (`common/`, `nixos/`).
-- `profiles/` — Composable option presets (`nixos/workstation.nix`, `home/{base,desktop-hyprland,apps-daily}.nix`).
+- `profiles/` — Composable option presets (`nixos/workstation.nix`, `home/{base,dev,desktop-hyprland,apps-daily}.nix`).
 - `modules/nixos/{core,hardware,desktop}/` — Option-gated OS-level modules (`my.nixos.*`).
-- `modules/home/{core,shell,desktop/{compositors,shell,theme},apps}/` — Option-gated user modules (`my.home.*`) with co-located Matugen theme targets and systemd watchers.
+- `modules/home/{core,shell,dev,desktop/{compositors,shell,theme},apps}/` — Option-gated user modules (`my.home.*`) with co-located Matugen theme targets and systemd watchers.
 
 ## Core system
 - [x] NixOS + flakes
