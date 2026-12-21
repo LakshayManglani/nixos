@@ -35,5 +35,12 @@
       };
 
       formatter.${system} = pkgs.nixfmt-tree;
+
+      templates = {
+        rust-gpui = {
+          path = ./templates/rust-gpui;
+          description = "Rust GPUI Wayland devShell (uses global rust toolchain)";
+        };
+      };
     };
 }

@@ -1,1 +1,2 @@
 *.swp
+templates/*/flake.lock
