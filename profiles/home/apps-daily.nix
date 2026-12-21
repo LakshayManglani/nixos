@@ -19,5 +19,9 @@
     editors = {
       vscode.enable = true;
     };
+
+    communication = {
+      telegram.enable = true;
+    };
   };
 }
