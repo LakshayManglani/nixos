@@ -134,8 +134,10 @@ in
         bind-key -T TMUX_MODE R command-prompt -I "#W" "rename-window '%%'"
         bind-key -T TMUX_MODE '&' confirm-before -p "kill-window #W? (y/n)" kill-window
         bind-key -T TMUX_MODE d detach-client
+        bind-key -T TMUX_MODE C command-prompt -p "new session:" "new-session -d -c '#{pane_current_path}' -s '%%' ; switch-client -t '%%'"
         bind-key -T TMUX_MODE S choose-tree -Zs
         bind-key -T TMUX_MODE '$' command-prompt -I "#S" "rename-session '%%'"
+        bind-key -T TMUX_MODE : command-prompt
 
         # Copy mode, paste, and reload
         bind-key -T TMUX_MODE [ copy-mode
