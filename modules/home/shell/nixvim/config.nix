@@ -28,9 +28,11 @@
     indent.enable = true;
 
     grammarPackages = with config.plugins.treesitter.package.builtGrammars; [
+      html
       json
       lua
       markdown
+      markdown_inline
       nix
     ];
   };
@@ -83,6 +85,17 @@
 
   plugins.trouble.enable = true;
   plugins.web-devicons.enable = true;
+
+  # Markdown rendering: inline rich view (markview) + live browser preview (markdown-preview)
+  plugins.markview.enable = true;
+
+  plugins.markdown-preview = {
+    enable = true;
+    settings = {
+      theme = "dark";
+      auto_close = 1;
+    };
+  };
 
   plugins.neo-tree = {
     enable = true;

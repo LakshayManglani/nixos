@@ -107,6 +107,26 @@
       options.desc = "File Explorer (Neo-tree)";
     }
 
+    # Markdown (markview + browser markdown-preview)
+    {
+      key = "<leader>mp";
+      action = "<cmd>MarkdownPreviewToggle<CR>";
+      mode = "n";
+      options.desc = "Markdown Browser Preview";
+    }
+    {
+      key = "<leader>mt";
+      action = "<cmd>Markview toggle<CR>";
+      mode = "n";
+      options.desc = "Toggle Markview";
+    }
+    {
+      key = "<leader>ms";
+      action = "<cmd>Markview splitToggle<CR>";
+      mode = "n";
+      options.desc = "Toggle Markview Split";
+    }
+
     # Buffers
     {
       key = "[b";

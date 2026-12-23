@@ -8,7 +8,10 @@
     };
 
     files.nemo.enable = true;
-    media.obsStudio.enable = true;
+    media = {
+      obsStudio.enable = true;
+      gthumb.enable = true;
+    };
     productivity.obsidian.enable = true;
 
     terminals = {
