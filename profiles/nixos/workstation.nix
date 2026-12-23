@@ -10,7 +10,10 @@
     };
 
     hardware = {
-      audio.enable = true;
+      audio = {
+        enable = true;
+        shareSink.enable = true;
+      };
       bluetooth.enable = true;
       graphics.enable = true;
       keyd.enable = true;

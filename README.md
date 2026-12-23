@@ -54,6 +54,7 @@
 
 ## Shell / development
 - [ ] Zsh
+- [x] fastfetch
 - [x] Neovim
 - [ ] Shell aliases / environment
 - [ ] CLI utilities
