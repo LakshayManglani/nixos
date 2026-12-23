@@ -18,6 +18,7 @@
       graphics.enable = true;
       keyd.enable = true;
       storage.enable = true;
+      swap.enable = true;
     };
 
     desktop = {
