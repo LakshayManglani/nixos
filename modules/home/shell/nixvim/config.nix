@@ -86,8 +86,8 @@
   plugins.trouble.enable = true;
   plugins.web-devicons.enable = true;
 
-  # Markdown rendering: inline rich view (markview) + live browser preview (markdown-preview)
-  plugins.markview.enable = true;
+  # Markdown rendering: simple inline view (render-markdown) + live browser preview (markdown-preview)
+  plugins.render-markdown.enable = true;
 
   plugins.markdown-preview = {
     enable = true;
