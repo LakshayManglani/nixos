@@ -70,7 +70,7 @@ in
         }
 
         window#waybar {
-          background-color: alpha(@surface, 0.5);
+          background-color: alpha(@surface, 0.62);
           color: @on_surface;
           border: 2px solid @outline;
           border-radius: 12px;

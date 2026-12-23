@@ -21,8 +21,8 @@ in
     my.home.theme.matugen.targets.rofi = {
       template = pkgs.writeText "matugen-rofi.rasi" ''
         * {
-            bg: {{ colors.surface.default.hex }}a6;
-            bg-alt: {{ colors.surface_container.default.hex }}99;
+            bg: {{ colors.surface.default.hex }}bf;
+            bg-alt: {{ colors.surface_container.default.hex }}b3;
             fg: {{ colors.on_surface.default.hex }};
             primary: {{ colors.primary.default.hex }};
             on-primary: {{ colors.on_primary.default.hex }};
@@ -33,8 +33,8 @@ in
       outputPath = "${matugenDir}/rofi.rasi";
       fallback = ''
         * {
-            bg: #1e1e2ea6;
-            bg-alt: #18182599;
+            bg: #1e1e2ebf;
+            bg-alt: #181825b3;
             fg: #cdd6f4;
             primary: #89b4fa;
             on-primary: #11111b;

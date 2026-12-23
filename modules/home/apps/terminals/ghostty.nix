@@ -20,7 +20,7 @@ in
       settings = {
         window-theme = "ghostty";
         gtk-toolbar-style = "flat";
-        background-opacity = 0.65;
+        background-opacity = 0.72;
         background-blur = true;
         config-file = "?${matugenDir}/ghostty";
       };

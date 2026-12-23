@@ -17,6 +17,7 @@
       bluetooth.enable = true;
       graphics.enable = true;
       keyd.enable = true;
+      power.enable = true;
       storage.enable = true;
       swap.enable = true;
     };

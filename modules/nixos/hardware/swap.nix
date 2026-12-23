@@ -57,6 +57,11 @@ in
       priority = 100;
     };
 
+    boot.kernel.sysctl = lib.mkIf cfg.zram.enable {
+      # Read 1 page at a time from zram instead of 8-page readahead
+      "vm.page-cluster" = 0;
+    };
+
     swapDevices = lib.mkIf cfg.swapFile.enable [
       {
         device = cfg.swapFile.path;

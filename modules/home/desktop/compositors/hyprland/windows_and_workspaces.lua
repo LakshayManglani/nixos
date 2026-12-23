@@ -47,7 +47,7 @@ hl.window_rule({
 hl.window_rule({
     name    = "ghostty-sharp-text",
     match   = { class = "^(com\\.mitchellh\\.ghostty)$" },
-    opacity = "1.0 override 0.55 override 1.0 override",
+    opacity = "1.0 override 0.68 override 1.0 override",
 })
 
 -- Blur translucent Wayland layer surfaces

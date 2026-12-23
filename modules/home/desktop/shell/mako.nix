@@ -72,14 +72,14 @@ in
 
     my.home.theme.matugen.targets.mako = {
       template = pkgs.writeText "matugen-mako.conf" ''
-        background-color={{ colors.surface_container.default.hex }}a6
+        background-color={{ colors.surface_container.default.hex }}bf
         text-color={{ colors.on_surface.default.hex }}
         border-color={{ colors.primary.default.hex }}
         progress-color=over {{ colors.primary_container.default.hex }}
       '';
       outputPath = "${matugenDir}/mako.conf";
       fallback = ''
-        background-color=#181825a6
+        background-color=#181825bf
         text-color=#cdd6f4
         border-color=#89b4fa
         progress-color=over #45475a
