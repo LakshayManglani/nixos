@@ -14,6 +14,7 @@
       nixvim.enable = true;
       direnv.enable = true;
       fastfetch.enable = true;
+      btop.enable = true;
       tmux = {
         enable = true;
         modeKey = "M-Space";

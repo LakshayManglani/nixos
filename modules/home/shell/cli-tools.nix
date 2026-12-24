@@ -21,7 +21,6 @@ in
       bluetui
       wl-clipboard
       libnotify
-      btop
     ];
   };
 }
