@@ -11,6 +11,8 @@
     media = {
       obsStudio.enable = true;
       gthumb.enable = true;
+      mpv.enable = true;
+      blender.enable = true;
     };
     productivity.obsidian.enable = true;
 
