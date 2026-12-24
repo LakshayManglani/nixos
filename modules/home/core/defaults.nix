@@ -70,6 +70,12 @@ in
       description = "Command used by idle daemon to turn displays on.";
     };
 
+    toggleBarCmd = lib.mkOption {
+      type = lib.types.str;
+      default = "";
+      description = "Command used by compositors to toggle status bar visibility.";
+    };
+
     font = {
       monospace = lib.mkOption {
         type = lib.types.str;

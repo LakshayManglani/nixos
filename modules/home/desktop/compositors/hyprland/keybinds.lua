@@ -8,6 +8,7 @@ local fileManager = defaults.fileManager
 local menu = defaults.menu
 local browser = defaults.browser
 local locker = defaults.locker
+local toggleBar = defaults.toggleBar
 
 local active_hint = nil
 local scroll_hint = nil
@@ -15,7 +16,7 @@ local scroll_hint = nil
 local mode_hints = {
 	NORMAL = {
 		color = "rgba(89b4faee)",
-		text = "-- NORMAL --  [h/j/k/l] focus  [H/L or `,`/`.`] ws  [1-0] ws  [d] close  [v] float  [f] full  [p] pseudo  [s] scratch  [Tab] layout  [S-Tab] scroll-dir  [r/R] size/all  [w] window  [Space] leader  [Esc/Win] exit",
+		text = "-- NORMAL --  [h/j/k/l] focus  [H/L or `,`/`.`] ws  [1-0] ws  [d] close  [v] float  [f] full  [p] pseudo  [b] bar  [s] scratch  [Tab] layout  [S-Tab] scroll-dir  [r/R] size/all  [w] window  [Space] leader  [Esc/Win] exit",
 	},
 	LEADER = {
 		color = "rgba(cba6f7ee)",
@@ -183,6 +184,9 @@ hl.define_submap("NORMAL", function()
 	hl.bind("v", hl.dsp.window.float({ action = "toggle" }))
 	hl.bind("f", hl.dsp.window.fullscreen({ action = "toggle" }))
 	hl.bind("p", hl.dsp.window.pseudo())
+	if toggleBar ~= "" then
+		hl.bind("b", run_and_reset(hl.dsp.exec_cmd(toggleBar)))
+	end
 	hl.bind("s", hl.dsp.workspace.toggle_special("magic"))
 	hl.bind("Tab", cycle_layout)
 	for _, key in ipairs({ "SHIFT + Tab", "SHIFT + ISO_Left_Tab" }) do

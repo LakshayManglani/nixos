@@ -17,6 +17,9 @@ in
   };
 
   config = lib.mkIf cfg.enable {
+    my.home.desktop.defaults.toggleBarCmd =
+      lib.mkDefault "${pkgs.systemd}/bin/systemctl --user kill -s SIGUSR1 waybar.service";
+
     programs.waybar = {
       enable = true;
       systemd.enable = true;

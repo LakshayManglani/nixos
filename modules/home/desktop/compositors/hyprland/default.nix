@@ -45,6 +45,7 @@ in
             	menu = "${defaults.launcher}",
             	browser = "${defaults.browser}",
             	locker = "${defaults.locker}",
+            	toggleBar = "${defaults.toggleBarCmd}",
             }
           '';
           autoLoad = false;
